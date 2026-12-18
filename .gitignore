@@ -18,3 +18,5 @@ workspace/
 *.bak-*
 *.bak.*
 PR_BODY.md
+
+PR_BODY2.md

@@ -58,7 +58,13 @@ function toolOutput() {
         error: { type: 'string' },
       },
     },
-    render: (_args, value) => String(value?.text ?? (value?.ok ? '已执行' : '执行失败')),
+    // v1.17.1：render 必须返回内容块数组（[{ type: 'text', text }]），
+    // 不能返回裸字符串 —— 框架会把 render 的返回值直接当 tool/result 消息的 content，
+    // 后续 contentHasImage(content) 会对它调 .some，字符串会直接 TypeError。
+    render: (_args, value) => [{
+      type: 'text',
+      text: String(value?.text ?? (value?.ok ? '已执行' : '执行失败')),
+    }],
   }
 }
 

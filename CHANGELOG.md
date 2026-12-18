@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v1.17.1（修复：longing 工具结果内容块契约）
+
+execute 一直返回 `{ok, text}` 没错，坏的是 `output.render` —— 它返回了裸字符串。
+框架会把 render 的返回值直接当作 `tool/result` 消息的 `content`（必须是有类型的
+内容块数组），随后投影层 `contentHasImage(content)` 对它调 `.some`，字符串直接
+TypeError，工具一调就炸。
+
+- `toolOutput().render` 改回内容块：`[{ type: 'text', text }]`（meow-memory 等的标准写法）
+- 回归测试逐字复刻框架四步：schema 校验 → render → `createToolResultMessage` →
+  `content.some((b) => b.type === 'image')`；并用真实框架函数全链路验证通过
 ## v1.17.0（内置 longingnote：进/出通道合并进本体）
 
 独立插件 dsh-longing-note 的两条通道合并进 dsh-longing 本体，装完即用，不再需要单独装 note 插件：
@@ -27,6 +37,16 @@
 
 # CHANGELOG
 
+## v1.17.1（修复：longing 工具结果内容块契约）
+
+execute 一直返回 `{ok, text}` 没错，坏的是 `output.render` —— 它返回了裸字符串。
+框架会把 render 的返回值直接当作 `tool/result` 消息的 `content`（必须是有类型的
+内容块数组），随后投影层 `contentHasImage(content)` 对它调 `.some`，字符串直接
+TypeError，工具一调就炸。
+
+- `toolOutput().render` 改回内容块：`[{ type: 'text', text }]`（meow-memory 等的标准写法）
+- 回归测试逐字复刻框架四步：schema 校验 → render → `createToolResultMessage` →
+  `content.some((b) => b.type === 'image')`；并用真实框架函数全链路验证通过
 ## v1.16.0（内心自述层：她对七维读数自己命名，默认关）
 
 ### 是什么
